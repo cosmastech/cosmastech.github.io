@@ -127,15 +127,6 @@ a:hover {
   font-size: clamp(2.6rem, 7vw, 4.1rem);
 }
 
-.accent-mark {
-  display: inline-block;
-  width: 0.42em;
-  height: 0.42em;
-  margin-left: 0.18em;
-  background: $accent;
-  vertical-align: 0.12em;
-}
-
 .tagline {
   margin: 0.85rem 0 0;
   max-width: 28rem;
