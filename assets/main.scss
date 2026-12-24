@@ -6,9 +6,9 @@ $surface: #ffffff;
 $text: #161616;
 $muted: #5f5f5f;
 $line: #e4e4e0;
-$accent: #2f6fed;
+$accent: #2563eb;
 $accent-ink: #1d4ed8;
-$shadow: 0 1px 0 rgba(22, 22, 22, 0.08), 0 6px 16px rgba(22, 22, 22, 0.12);
+$shadow: 0 1px 0 rgba(22, 22, 22, 0.035);
 
 $serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
 $sans: "Source Sans 3", "Segoe UI", sans-serif;
@@ -70,6 +70,7 @@ a:hover {
 
 .site-header {
   padding: 1.4rem 0 0.4rem;
+  border-top: 3px solid $accent;
 }
 
 .header-inner {
@@ -127,8 +128,16 @@ a:hover {
   font-size: clamp(2.6rem, 7vw, 4.1rem);
 }
 
+.accent-rule {
+  display: block;
+  width: 2.6rem;
+  height: 3px;
+  margin-top: 0.9rem;
+  background: $accent;
+}
+
 .tagline {
-  margin: 0.85rem 0 0;
+  margin: 0.95rem 0 0;
   max-width: 28rem;
   color: $muted;
   font-size: 1.2rem;
