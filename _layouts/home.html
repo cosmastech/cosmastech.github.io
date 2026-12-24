@@ -7,12 +7,6 @@ layout: default
   <p class="tagline">{{ site.intro | escape }}</p>
 </section>
 
-<section class="home-section">
-  <h2>Current work</h2>
-  <p class="current-work">{{ site.current_work | escape }}</p>
-  <p class="section-link"><a href="{{ '/now/' | relative_url }}">What I'm up to now</a></p>
-</section>
-
 {%- if site.posts.size > 0 -%}
 <section class="home-section">
   <h2>Writing</h2>
