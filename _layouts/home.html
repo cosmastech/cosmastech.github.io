@@ -2,26 +2,28 @@
 layout: default
 ---
 
-<div class="home">
-  {{ content }}
+<section class="intro">
+  <h1 class="display-title">{{ site.author | escape }}<span class="accent-mark" aria-hidden="true"></span></h1>
+  <p class="tagline">{{ site.intro | escape }}</p>
+</section>
 
-  {%- if site.posts.size > 0 -%}
-    <h2 class="post-list-heading">{{ page.list_title | default: "Recent Posts" }}</h2>
-    <ul class="post-list">
-      {%- for post in site.posts limit:5 -%}
-      <li>
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-      </li>
-      {%- endfor -%}
-    </ul>
+<section class="home-section">
+  <h2>Current work</h2>
+  <p class="current-work">{{ site.current_work | escape }}</p>
+  <p class="section-link"><a href="{{ '/now/' | relative_url }}">What I'm up to now</a></p>
+</section>
 
-    <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
-  {%- endif -%}
-
-</div>
+{%- if site.posts.size > 0 -%}
+<section class="home-section">
+  <h2>Writing</h2>
+  <ul class="post-list">
+    {%- for post in site.posts limit:6 -%}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </li>
+    {%- endfor -%}
+  </ul>
+  <p class="section-link"><a href="{{ '/writing/' | relative_url }}">All writing</a></p>
+</section>
+{%- endif -%}

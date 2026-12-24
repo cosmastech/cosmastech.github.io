@@ -1,18 +1,17 @@
-theme: minima
 author: Luke Kuzmish
 email: luke@kuzmish.com
-title: cosmastech
-description: Thoughts and tutorials on open-source with a focus on PHP/Laravel
+title: Luke Kuzmish
+intro: "Software developer, p(doom) < 0.5, happier than I seem"
+description: Software engineering notes
+current_work: Communication patterns between microservices
 url: https://cosmastech.com
-logo: https://cosmastech.com/assets/cosmastech_logo.png
 
-# Header navigation - only show these pages
+# Header navigation
 header_pages:
   - about.md
   - writing.md
   - now.md
 
-#minima variables
 github_username: cosmastech
 twitter_username: cosmastech
 linkedin_username: luke-kuzmish-73a68b205
@@ -30,17 +29,22 @@ defaults:
   - scope:
       path: ""
     values:
-      logo: https://cosmastech.com/assets/cosmastech_logo.png
       image:
-        path: /assets/cosmastech_logo.png
-        height: 100
-        width: 100
+        path: /assets/luke_profile.jpeg
+        height: 400
+        width: 400
       social:
         name: Luke Kuzmish
         links:
           - https://www.linkedin.com/in/luke-kuzmish-73a68b205/
           - https://github.com/cosmastech
           - https://www.threads.net/@lukekuzmish
+
 plugins:
   - jemoji
+  - jekyll-feed
   - jekyll-seo-tag
+
+sass:
+  sass_dir: _sass
+  style: compressed

@@ -33,6 +33,8 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 Gemfile.lock
+vendor/
+.bundle/
 
 # OS generated files #
 ######################

@@ -1,337 +1,448 @@
 ---
 ---
 
-// Custom variables - must be defined BEFORE importing Minima
-// These override Minima's defaults
+$bg: #f7f7f5;
+$surface: #ffffff;
+$text: #161616;
+$muted: #5f5f5f;
+$line: #e4e4e0;
+$accent: #2f6fed;
+$accent-ink: #1d4ed8;
+$shadow: 0 1px 0 rgba(22, 22, 22, 0.08), 0 6px 16px rgba(22, 22, 22, 0.12);
 
-// Wider content area for better readability
-$content-width: 880px;
+$serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+$sans: "Source Sans 3", "Segoe UI", sans-serif;
+$mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-// Accent color - a nice teal that works well for tech blogs
-$brand-color: #0891b2;
-
-// Slightly softer text for less eye strain
-$text-color: #1f2937;
-$background-color: #ffffff;
-
-// Better greys
-$grey-color: #6b7280;
-$grey-color-light: #e5e7eb;
-$grey-color-dark: #374151;
-
-// Tighter spacing
-$spacing-unit: 24px;
-
-// Import Minima with our overridden variables
-@import "minima";
-
-// Custom code font
-$code-font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-
-// Additional custom styles
-
-// Code styling
-pre,
-code {
-  font-family: $code-font-family;
-  font-size: 0.875em;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-// Inline code
-code {
-  background-color: #f1f5f9;
-  padding: 0.15em 0.4em;
-  border-radius: 4px;
-  border: none;
-  color: #0f172a;
+html {
+  background: $bg;
 }
 
-// Code blocks - dark theme
-pre {
-  background-color: #2d333b;
-  border: none;
-  border-radius: 8px;
-  padding: 1.25em;
-  overflow-x: auto;
-
-  code {
-    background-color: transparent;
-    padding: 0;
-    color: #e2e8f0;
-    border-radius: 0;
-  }
+body {
+  margin: 0;
+  color: $text;
+  background: $bg;
+  font-family: $sans;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-weight: 400;
 }
 
-// Syntax highlighting - muted dark theme (GitHub-inspired)
-.highlighter-rouge .highlight,
-.highlight {
-  background: #2d333b !important;
-  border-radius: 8px;
-
-  // Reset any default background
-  pre {
-    background-color: transparent !important;
-  }
-
-  // Comments - muted gray
-  .c, .c1, .cm, .cs, .cd {
-    color: #6a737d !important;
-    font-style: italic;
-  }
-
-  // Strings - soft salmon/coral
-  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr {
-    color: #9ecbff !important;
-  }
-
-  // Keywords - soft red/pink
-  .k, .kc, .kd, .kn, .kp, .kr, .kt, .kv {
-    color: #f97583 !important;
-    font-weight: normal !important;
-  }
-
-  // Numbers - soft blue
-  .m, .mb, .mf, .mh, .mi, .mo, .mx {
-    color: #79b8ff !important;
-  }
-
-  // Functions/methods - soft purple
-  .nf, .fm {
-    color: #b392f0 !important;
-  }
-
-  // Classes - soft orange
-  .nc, .nn {
-    color: #ffab70 !important;
-  }
-
-  // Variables - light gray/white
-  .n, .nv, .vi, .vg, .vc {
-    color: #e1e4e8 !important;
-  }
-
-  // Operators
-  .o, .ow {
-    color: #e1e4e8 !important;
-  }
-
-  // Punctuation
-  .p {
-    color: #e1e4e8 !important;
-  }
-
-  // Attributes - soft blue
-  .na {
-    color: #79b8ff !important;
-  }
-
-  // Tags (HTML) - soft green
-  .nt {
-    color: #85e89d !important;
-  }
-
-  // PHP specific / other names
-  .nx {
-    color: #e1e4e8 !important;
-  }
-
-  // Error - don't highlight as error
-  .err {
-    color: #e1e4e8 !important;
-    background: none !important;
-  }
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-// Better link styling
 a {
-  text-decoration: none;
-  transition: color 0.15s ease;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  color: $text;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-// Home page intro spacing
-.home {
-  > h1:first-child {
-    margin-bottom: 0.25em;
-  }
-
-  > p:first-of-type {
-    margin-bottom: 0.5em;
-  }
-
-  .post-list-heading {
-    margin-top: $spacing-unit * 1.5;
-    padding-top: $spacing-unit;
-    border-top: 1px solid $grey-color-light;
-  }
+a:hover {
+  color: $accent-ink;
 }
 
-// Post list improvements
-.post-list {
-  margin-left: 0;
-  list-style: none;
-
-  > li {
-    margin-bottom: $spacing-unit * 1.25;
-  }
-
-  h3 {
-    margin-bottom: 0.15em;
-
-    a {
-      color: $text-color;
-
-      &:hover {
-        color: $brand-color;
-        text-decoration: none;
-      }
-    }
-  }
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  background: $text;
+  color: $surface;
+  padding: 0.4rem 0.7rem;
+  z-index: 10;
 }
 
-// Cleaner post meta
-.post-meta {
-  font-size: 0.875rem;
-  color: $grey-color;
+.skip-link:focus {
+  top: 0.75rem;
 }
 
-// Better blockquotes
-blockquote {
-  border-left: 3px solid $brand-color !important;
-  padding-left: 1.25em !important;
-  color: $grey-color !important;
-  font-style: normal !important;
-  font-weight: 400 !important;
-  margin-left: 0 !important;
-  font-size: 0.95em !important;
-  letter-spacing: normal !important;
-
-  > :last-child {
-    margin-bottom: 0;
-  }
+.wrapper {
+  width: min(42rem, calc(100% - 2.5rem));
+  margin: 0 auto;
 }
 
-// Headings
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
-  color: $text-color;
-}
-
-// Header tweaks
 .site-header {
-  border-top: 3px solid $brand-color;
-  border-bottom: 1px solid $grey-color-light;
+  padding: 1.4rem 0 0.4rem;
+}
+
+.header-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .site-title {
+  font-family: $serif;
+  font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: -0.5px;
-
-  &:hover {
-    text-decoration: none;
-  }
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  text-shadow: $shadow;
 }
 
-// Cleaner footer
-.site-footer {
-  border-top: 1px solid $grey-color-light;
-  padding-top: $spacing-unit;
-}
-
-.footer-heading {
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-
-// Two-column footer layout
-.footer-two-col {
+.site-nav {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  gap: 1rem;
 }
 
-.footer-col-left {
-  width: 50%;
-
-  .p-name {
-    font-weight: 600;
-    margin-bottom: 0.25em;
-  }
-
-  .footer-description {
-    color: $grey-color;
-    margin-bottom: 0.5em;
-  }
+.page-link {
+  color: $muted;
+  text-decoration: none;
+  font-size: 0.98rem;
 }
 
-.footer-col-right {
-  width: auto;
+.page-link:hover,
+.page-link.is-current {
+  color: $text;
 }
 
-// Social links in footer - cleaner look
-.social-media-list {
-  li {
-    a {
-      color: $grey-color;
-
-      &:hover {
-        color: $brand-color;
-        text-decoration: none;
-      }
-    }
-  }
+.page-link.is-current {
+  box-shadow: inset 0 -2px 0 $accent;
 }
 
-// Page content breathing room
 .page-content {
-  padding-top: $spacing-unit * 1.5;
-  padding-bottom: $spacing-unit * 1.5;
+  padding: 2.4rem 0 4rem;
 }
 
-// Wrapper - slightly more padding on larger screens
-.wrapper {
-  max-width: calc(#{$content-width} - (#{$spacing-unit} * 2));
-  padding-right: $spacing-unit;
-  padding-left: $spacing-unit;
+.display-title,
+.page-title,
+.post-title {
+  font-family: $serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-shadow: $shadow;
 }
 
-// About page photo
+.display-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 4.1rem);
+}
+
+.accent-mark {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-left: 0.18em;
+  background: $accent;
+  vertical-align: 0.12em;
+}
+
+.tagline {
+  margin: 0.85rem 0 0;
+  max-width: 28rem;
+  color: $muted;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.home-section {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid $line;
+}
+
+.home-section h2,
+.page-body h2,
+.post-content h2 {
+  margin: 0 0 0.7rem;
+  font-family: $serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.current-work {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.section-link {
+  margin: 0.85rem 0 0;
+}
+
+.section-link a {
+  color: $accent-ink;
+  text-decoration: none;
+}
+
+.section-link a:hover {
+  text-decoration: underline;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list li {
+  display: grid;
+  grid-template-columns: 7.4rem 1fr;
+  gap: 0.8rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid $line;
+}
+
+.post-list time {
+  color: $muted;
+  font-size: 0.95rem;
+  padding-top: 0.15rem;
+}
+
+.post-list a {
+  color: $text;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.post-list a:hover {
+  color: $accent-ink;
+}
+
+.page-title,
+.post-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+.page-header,
+.post-header {
+  margin-bottom: 1.6rem;
+}
+
+.post-kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+}
+
+.post-kicker a {
+  color: $accent-ink;
+  text-decoration: none;
+}
+
+.post-meta {
+  margin: 0.7rem 0 0;
+  color: $muted;
+  font-size: 0.98rem;
+}
+
+.page-body,
+.post-content {
+  font-size: 1.125rem;
+}
+
+.page-body h3,
+.post-content h3 {
+  margin-top: 1.8rem;
+  font-family: $serif;
+  font-size: 1.25rem;
+}
+
+.page-body p,
+.post-content p,
+.page-body ul,
+.post-content ul,
+.page-body ol,
+.post-content ol {
+  margin: 0 0 1.1rem;
+}
+
+.page-body a,
+.post-content a {
+  color: $accent-ink;
+}
+
+.page-body .post-list a {
+  color: $text;
+}
+
+.page-body .post-list a:hover {
+  color: $accent-ink;
+}
+
+blockquote {
+  margin: 1.4rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 3px solid $accent;
+  color: $muted;
+}
+
 .about-photo {
   float: right;
-  margin: 0 0 1em 1.5em;
-  max-width: 180px;
-  border-radius: 8px;
+  width: 9.5rem;
+  margin: 0.2rem 0 1rem 1.2rem;
+  border-radius: 2px;
 }
 
-@media screen and (max-width: 600px) {
+code {
+  font-family: $mono;
+  font-size: 0.88em;
+  background: #ecece8;
+  padding: 0.12em 0.35em;
+}
+
+pre {
+  overflow-x: auto;
+  margin: 1.4rem 0;
+  padding: 1rem 1.1rem;
+  background: #1c1c1c;
+  color: #f3f3f3;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.highlight {
+  margin: 1.4rem 0;
+  background: #1c1c1c;
+}
+
+.highlight pre {
+  margin: 0;
+}
+
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cs {
+  color: #9a9a9a;
+  font-style: italic;
+}
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2,
+.highlight .sb,
+.highlight .sc,
+.highlight .sd,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .sr {
+  color: #9ecbff;
+}
+
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt,
+.highlight .kv {
+  color: #f0a0b0;
+}
+
+.highlight .m,
+.highlight .mi,
+.highlight .mf {
+  color: #79b8ff;
+}
+
+.highlight .nf,
+.highlight .fm {
+  color: #d2b4f0;
+}
+
+.highlight .nc,
+.highlight .nn {
+  color: #ffc08a;
+}
+
+.highlight .nv,
+.highlight .vi,
+.highlight .vg {
+  color: #f3f3f3;
+}
+
+.highlight .o,
+.highlight .p,
+.highlight .n,
+.highlight .nx {
+  color: #e8e8e8;
+}
+
+table {
+  width: 100%;
+  margin: 1.2rem 0;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+th,
+td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid $line;
+  text-align: left;
+}
+
+.site-footer {
+  padding: 1.6rem 0 2.2rem;
+  border-top: 1px solid $line;
+  color: $muted;
+  font-size: 0.98rem;
+}
+
+.footer-inner p {
+  margin: 0 0 0.35rem;
+}
+
+.footer-name {
+  color: $text;
+  font-family: $serif;
+  font-weight: 600;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.7rem;
+}
+
+.footer-nav a,
+.footer-handle a {
+  color: $muted;
+  text-decoration: none;
+}
+
+.footer-nav a:hover,
+.footer-handle a:hover {
+  color: $accent-ink;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1.05rem;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .post-list li {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
   .about-photo {
     float: none;
     display: block;
-    margin: 0 auto 1.5em;
-    max-width: 150px;
-  }
-}
-
-// Tables
-table {
-  width: 100%;
-  margin-bottom: $spacing-unit;
-  border-collapse: collapse;
-
-  th, td {
-    padding: 0.5em 0.75em;
-    border: 1px solid $grey-color-light;
-  }
-
-  th {
-    background-color: #f8fafc;
-    font-weight: 600;
-  }
-
-  tr:nth-child(even) {
-    background-color: #f8fafc;
+    margin: 0 0 1.2rem;
   }
 }
