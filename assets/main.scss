@@ -271,6 +271,17 @@ blockquote {
   color: $muted;
 }
 
+blockquote .highlight,
+blockquote pre {
+  margin: 0.35rem 0;
+}
+
+blockquote pre,
+blockquote pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .about-photo {
   float: right;
   width: 9.5rem;
