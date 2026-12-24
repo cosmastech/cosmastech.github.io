@@ -1,6 +1,8 @@
 <header class="site-header">
   <div class="wrapper header-inner">
+    {%- unless page.layout == 'home' -%}
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.author | escape }}</a>
+    {%- endunless -%}
     <nav class="site-nav" aria-label="Primary">
       {%- for path in site.header_pages -%}
         {%- assign nav_page = site.pages | where: "path", path | first -%}
