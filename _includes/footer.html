@@ -1,25 +1,11 @@
-<footer class="site-footer h-card">
-  <data class="u-url" href="{{ "/" | relative_url }}"></data>
-
-  <div class="wrapper">
-
-    <div class="footer-col-wrapper footer-two-col">
-      <div class="footer-col footer-col-left">
-        <p class="p-name">
-          {%- if site.author -%}
-            {{ site.author | escape }}
-          {%- else -%}
-            {{ site.title | escape }}
-          {%- endif -%}
-        </p>
-        <p class="footer-description">{{- site.description | escape -}}</p>
-      </div>
-
-      <div class="footer-col footer-col-right">
-        {%- include social.html -%}
-      </div>
-    </div>
-
+<footer class="site-footer">
+  <div class="wrapper footer-inner">
+    <p class="footer-name">{{ site.author | escape }}</p>
+    <p class="footer-handle">cosmastech on <a href="https://github.com/{{ site.github_username }}">GitHub</a> and <a href="https://twitter.com/{{ site.twitter_username }}">X</a></p>
+    <nav class="footer-nav" aria-label="Elsewhere">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
   </div>
-
 </footer>

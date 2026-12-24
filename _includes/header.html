@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrapper header-inner">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.author | escape }}</a>
+    <nav class="site-nav" aria-label="Primary">
+      {%- for path in site.header_pages -%}
+        {%- assign nav_page = site.pages | where: "path", path | first -%}
+        {%- if nav_page.title -%}
+          <a class="page-link{% if page.url == nav_page.url %} is-current{% endif %}" href="{{ nav_page.url | relative_url }}">{{ nav_page.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+  </div>
+</header>
