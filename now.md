@@ -4,32 +4,24 @@ title: Now
 permalink: /now/
 ---
 
-*Last updated: September 2026*
+*Last updated: December 2026*
 
 ## Reading
 
-* Fargo Rock City by Chuck Klosterman
+* Cat's Cradle by Kurt Vonnegut
 
 ## Listening To
 
-### Music
-
-* Brother Ali
-
-### Podcasts
-
-* [The Pragmatic Engineer](https://www.pragmaticengineer.com/)
-* [The Next Token](https://x.com/NextTokenShow)
+_Send over your recommendations!_
 
 ## Working On
 
-_coming soon_
+* Communication patterns between microservices
 
 ## On My Mind
 
-* Understanding TypeScript
-* How do you get useful in a new project in a new language while still being AI-first?
-* Improving my health
+* What does security look like when there are hacks and CVEs reported each day?
+* How to understand and trust code without reading it.
 
 ---
 
