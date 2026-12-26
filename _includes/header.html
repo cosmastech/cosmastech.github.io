@@ -1,8 +1,11 @@
 <header class="site-header">
   <div class="wrapper header-inner">
-    {%- unless page.layout == 'home' -%}
-    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.author | escape }}</a>
-    {%- endunless -%}
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.author | escape }}">
+      <img class="site-logo" src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="28" height="28">
+      {%- unless page.layout == 'home' -%}
+      <span class="site-title">{{ site.author | escape }}</span>
+      {%- endunless -%}
+    </a>
     <nav class="site-nav" aria-label="Primary">
       {%- for path in site.header_pages -%}
         {%- assign nav_page = site.pages | where: "path", path | first -%}

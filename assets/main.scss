@@ -75,9 +75,22 @@ a:hover {
 
 .header-inner {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+
+.site-logo {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
 }
 
 .site-title {
