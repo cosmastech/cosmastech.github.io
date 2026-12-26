@@ -29,9 +29,9 @@ defaults:
       path: ""
     values:
       image:
-        path: /assets/luke_profile.jpeg
-        height: 400
-        width: 400
+        path: /assets/og.png
+        height: 630
+        width: 1200
       social:
         name: Luke Kuzmish
         links:
